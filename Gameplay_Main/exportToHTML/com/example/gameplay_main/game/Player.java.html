@@ -1,0 +1,243 @@
+<html>
+<head>
+<title>Player.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+.s5 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Player.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">gameplay_main</span><span class="s2">.</span><span class="s1">game</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">animation</span><span class="s2">.</span><span class="s1">AnimationTimer</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">geometry</span><span class="s2">.</span><span class="s1">Rectangle2D</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">image</span><span class="s2">.</span><span class="s1">Image</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">image</span><span class="s2">.</span><span class="s1">ImageView</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">Pane</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">paint</span><span class="s2">.</span><span class="s1">Color</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">shape</span><span class="s2">.</span><span class="s1">Rectangle</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">text</span><span class="s2">.</span><span class="s1">Font</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">text</span><span class="s2">.</span><span class="s1">Text</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Iterator</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">Player </span><span class="s2">{</span>
+
+    <span class="s0">public static class </span><span class="s1">Bullet </span><span class="s2">{</span>
+        <span class="s0">public final </span><span class="s1">Rectangle rect</span><span class="s2">;</span>
+        <span class="s0">public final boolean </span><span class="s1">directionRight</span><span class="s2">;</span>
+
+        <span class="s0">public </span><span class="s1">Bullet</span><span class="s2">(</span><span class="s1">Rectangle rect</span><span class="s2">, </span><span class="s0">boolean </span><span class="s1">directionRight</span><span class="s2">) {</span>
+            <span class="s0">this</span><span class="s2">.</span><span class="s1">rect </span><span class="s2">= </span><span class="s1">rect</span><span class="s2">;</span>
+            <span class="s0">this</span><span class="s2">.</span><span class="s1">directionRight </span><span class="s2">= </span><span class="s1">directionRight</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private final </span><span class="s1">ImageView sprite </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ImageView</span><span class="s2">();</span>
+    <span class="s0">public final </span><span class="s1">Pane layer</span><span class="s2">;</span>
+    <span class="s0">private double </span><span class="s1">x</span><span class="s2">, </span><span class="s1">y</span><span class="s2">;</span>
+    <span class="s0">private double </span><span class="s1">speed </span><span class="s2">= </span><span class="s3">5.0</span><span class="s2">;</span>
+    <span class="s0">private boolean </span><span class="s1">up</span><span class="s2">, </span><span class="s1">down</span><span class="s2">, </span><span class="s1">left</span><span class="s2">, </span><span class="s1">right</span><span class="s2">;</span>
+    <span class="s0">private boolean </span><span class="s1">facingRight </span><span class="s2">= </span><span class="s0">true</span><span class="s2">;</span>
+    <span class="s0">private boolean </span><span class="s1">frozen </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+
+    <span class="s0">private final </span><span class="s1">Image idleSheet </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Image</span><span class="s2">(</span><span class="s4">&quot;/assets/ODST_Idle.png&quot;</span><span class="s2">);</span>
+    <span class="s0">private final </span><span class="s1">Image walkSheet </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Image</span><span class="s2">(</span><span class="s4">&quot;/assets/ODST_Walk.png&quot;</span><span class="s2">);</span>
+    <span class="s0">private final </span><span class="s1">Image shootSheet </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Image</span><span class="s2">(</span><span class="s4">&quot;/assets/ODST_Shoot.png&quot;</span><span class="s2">);</span>
+    <span class="s0">private final </span><span class="s1">Image reloadSheet </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Image</span><span class="s2">(</span><span class="s4">&quot;/assets/ODST_Reload.png&quot;</span><span class="s2">);</span>
+
+    <span class="s0">private int </span><span class="s1">frame </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+    <span class="s0">private long </span><span class="s1">lastFrameTime </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+    <span class="s0">private final int </span><span class="s1">frameWidth </span><span class="s2">= </span><span class="s3">100</span><span class="s2">;</span>
+    <span class="s0">private final int </span><span class="s1">frameHeight </span><span class="s2">= </span><span class="s3">100</span><span class="s2">;</span>
+
+    <span class="s0">private final int </span><span class="s1">totalIdleFrames </span><span class="s2">= </span><span class="s3">6</span><span class="s2">;</span>
+    <span class="s0">private final int </span><span class="s1">totalWalkFrames </span><span class="s2">= </span><span class="s3">4</span><span class="s2">;</span>
+    <span class="s0">private final int </span><span class="s1">totalShootFrames </span><span class="s2">= </span><span class="s3">2</span><span class="s2">;</span>
+    <span class="s0">private final int </span><span class="s1">totalReloadFrames </span><span class="s2">= </span><span class="s3">7</span><span class="s2">;</span>
+
+    <span class="s0">private boolean </span><span class="s1">shooting </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+    <span class="s0">private boolean </span><span class="s1">reloading </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+    <span class="s0">private int </span><span class="s1">ammo </span><span class="s2">= </span><span class="s3">30</span><span class="s2">;</span>
+    <span class="s0">private final int </span><span class="s1">maxAmmo </span><span class="s2">= </span><span class="s3">30</span><span class="s2">;</span>
+    <span class="s0">private long </span><span class="s1">lastShotTime </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+
+    <span class="s0">private final </span><span class="s1">Text ammoText </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Text</span><span class="s2">();</span>
+    <span class="s0">private final </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Bullet</span><span class="s2">&gt; </span><span class="s1">bullets </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+
+    <span class="s0">public </span><span class="s1">Player</span><span class="s2">(</span><span class="s1">Pane layer</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">layer </span><span class="s2">= </span><span class="s1">layer</span><span class="s2">;</span>
+
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">x </span><span class="s2">= </span><span class="s1">layer</span><span class="s2">.</span><span class="s1">getWidth</span><span class="s2">() / </span><span class="s3">2.0 </span><span class="s2">- </span><span class="s1">frameWidth </span><span class="s2">/ </span><span class="s3">2.0</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">y </span><span class="s2">= </span><span class="s1">layer</span><span class="s2">.</span><span class="s1">getHeight</span><span class="s2">() / </span><span class="s3">2.0 </span><span class="s2">- </span><span class="s1">frameHeight </span><span class="s2">/ </span><span class="s3">2.0</span><span class="s2">;</span>
+
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setImage</span><span class="s2">(</span><span class="s1">idleSheet</span><span class="s2">);</span>
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setViewport</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Rectangle2D</span><span class="s2">(</span><span class="s3">0</span><span class="s2">, </span><span class="s3">0</span><span class="s2">, </span><span class="s1">frameWidth</span><span class="s2">, </span><span class="s1">frameHeight</span><span class="s2">));</span>
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setTranslateX</span><span class="s2">(</span><span class="s1">x</span><span class="s2">);</span>
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setTranslateY</span><span class="s2">(</span><span class="s1">y</span><span class="s2">);</span>
+        <span class="s1">layer</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">add</span><span class="s2">(</span><span class="s1">sprite</span><span class="s2">);</span>
+
+        <span class="s1">ammoText</span><span class="s2">.</span><span class="s1">setFill</span><span class="s2">(</span><span class="s1">Color</span><span class="s2">.</span><span class="s1">YELLOW</span><span class="s2">);</span>
+        <span class="s1">ammoText</span><span class="s2">.</span><span class="s1">setFont</span><span class="s2">(</span><span class="s1">Font</span><span class="s2">.</span><span class="s1">font</span><span class="s2">(</span><span class="s4">&quot;Arial&quot;</span><span class="s2">, </span><span class="s3">30</span><span class="s2">));</span>
+        <span class="s1">ammoText</span><span class="s2">.</span><span class="s1">setTranslateX</span><span class="s2">(</span><span class="s3">20</span><span class="s2">);</span>
+        <span class="s1">ammoText</span><span class="s2">.</span><span class="s1">setTranslateY</span><span class="s2">(</span><span class="s3">40</span><span class="s2">);</span>
+        <span class="s1">layer</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">add</span><span class="s2">(</span><span class="s1">ammoText</span><span class="s2">);</span>
+
+        <span class="s1">startLoop</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">setUp</span><span class="s2">(</span><span class="s0">boolean </span><span class="s1">v</span><span class="s2">) { </span><span class="s1">up </span><span class="s2">= </span><span class="s1">v</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setDown</span><span class="s2">(</span><span class="s0">boolean </span><span class="s1">v</span><span class="s2">) { </span><span class="s1">down </span><span class="s2">= </span><span class="s1">v</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setLeft</span><span class="s2">(</span><span class="s0">boolean </span><span class="s1">v</span><span class="s2">) { </span><span class="s1">left </span><span class="s2">= </span><span class="s1">v</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setRight</span><span class="s2">(</span><span class="s0">boolean </span><span class="s1">v</span><span class="s2">) { </span><span class="s1">right </span><span class="s2">= </span><span class="s1">v</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">shootPressed</span><span class="s2">() { </span><span class="s1">shooting </span><span class="s2">= </span><span class="s0">true</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">shootReleased</span><span class="s2">() { </span><span class="s1">shooting </span><span class="s2">= </span><span class="s0">false</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">reload</span><span class="s2">() { </span><span class="s1">startReload</span><span class="s2">(); }</span>
+
+    <span class="s0">private void </span><span class="s1">startLoop</span><span class="s2">() {</span>
+        <span class="s0">new </span><span class="s1">AnimationTimer</span><span class="s2">() {</span>
+            <span class="s1">@Override</span>
+            <span class="s0">public void </span><span class="s1">handle</span><span class="s2">(</span><span class="s0">long </span><span class="s1">now</span><span class="s2">) {</span>
+                <span class="s0">if </span><span class="s2">(!</span><span class="s1">frozen</span><span class="s2">) {</span>
+                    <span class="s1">update</span><span class="s2">();</span>
+                    <span class="s1">animate</span><span class="s2">(</span><span class="s1">now</span><span class="s2">);</span>
+                    <span class="s1">updateBullets</span><span class="s2">();</span>
+                    <span class="s1">ammoText</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s4">&quot;AMMO: &quot; </span><span class="s2">+ </span><span class="s1">ammo</span><span class="s2">);</span>
+                    <span class="s1">keepInsideWindow</span><span class="s2">();</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">}.</span><span class="s1">start</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">update</span><span class="s2">() {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">left</span><span class="s2">) { </span><span class="s1">x </span><span class="s2">-= </span><span class="s1">speed</span><span class="s2">; </span><span class="s1">facingRight </span><span class="s2">= </span><span class="s0">false</span><span class="s2">; }</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">right</span><span class="s2">) { </span><span class="s1">x </span><span class="s2">+= </span><span class="s1">speed</span><span class="s2">; </span><span class="s1">facingRight </span><span class="s2">= </span><span class="s0">true</span><span class="s2">; }</span>
+
+        <span class="s0">double </span><span class="s1">minY </span><span class="s2">= </span><span class="s1">layer</span><span class="s2">.</span><span class="s1">getHeight</span><span class="s2">() * </span><span class="s3">0.25</span><span class="s2">;</span>
+        <span class="s0">double </span><span class="s1">maxY </span><span class="s2">= </span><span class="s1">layer</span><span class="s2">.</span><span class="s1">getHeight</span><span class="s2">() * </span><span class="s3">0.75 </span><span class="s2">- </span><span class="s1">frameHeight</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">up</span><span class="s2">) </span><span class="s1">y </span><span class="s2">-= </span><span class="s1">speed</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">down</span><span class="s2">) </span><span class="s1">y </span><span class="s2">+= </span><span class="s1">speed</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">y </span><span class="s2">&lt; </span><span class="s1">minY</span><span class="s2">) </span><span class="s1">y </span><span class="s2">= </span><span class="s1">minY</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">y </span><span class="s2">&gt; </span><span class="s1">maxY</span><span class="s2">) </span><span class="s1">y </span><span class="s2">= </span><span class="s1">maxY</span><span class="s2">;</span>
+
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setTranslateX</span><span class="s2">(</span><span class="s1">x</span><span class="s2">);</span>
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setTranslateY</span><span class="s2">(</span><span class="s1">y</span><span class="s2">);</span>
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setScaleX</span><span class="s2">(</span><span class="s1">facingRight </span><span class="s2">? </span><span class="s3">1 </span><span class="s2">: -</span><span class="s3">1</span><span class="s2">);</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">shooting </span><span class="s2">&amp;&amp; !</span><span class="s1">reloading </span><span class="s2">&amp;&amp; </span><span class="s1">ammo </span><span class="s2">&gt; </span><span class="s3">0</span><span class="s2">) </span><span class="s1">shoot</span><span class="s2">();</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">ammo </span><span class="s2">&lt;= </span><span class="s3">0 </span><span class="s2">&amp;&amp; !</span><span class="s1">reloading</span><span class="s2">) </span><span class="s1">startReload</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">animate</span><span class="s2">(</span><span class="s0">long </span><span class="s1">now</span><span class="s2">) {</span>
+        <span class="s1">Image currentSheet</span><span class="s2">;</span>
+        <span class="s0">int </span><span class="s1">frameCount</span><span class="s2">;</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">reloading</span><span class="s2">) {</span>
+            <span class="s1">currentSheet </span><span class="s2">= </span><span class="s1">reloadSheet</span><span class="s2">;</span>
+            <span class="s1">frameCount </span><span class="s2">= </span><span class="s1">totalReloadFrames</span><span class="s2">;</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">frame </span><span class="s2">&gt;= </span><span class="s1">totalReloadFrames </span><span class="s2">- </span><span class="s3">1</span><span class="s2">) {</span>
+                <span class="s1">reloading </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+                <span class="s1">ammo </span><span class="s2">= </span><span class="s1">maxAmmo</span><span class="s2">;</span>
+                <span class="s1">frame </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+            <span class="s2">}</span>
+        <span class="s2">} </span><span class="s0">else if </span><span class="s2">(</span><span class="s1">shooting</span><span class="s2">) {</span>
+            <span class="s1">currentSheet </span><span class="s2">= </span><span class="s1">shootSheet</span><span class="s2">;</span>
+            <span class="s1">frameCount </span><span class="s2">= </span><span class="s1">totalShootFrames</span><span class="s2">;</span>
+        <span class="s2">} </span><span class="s0">else if </span><span class="s2">(</span><span class="s1">up </span><span class="s2">|| </span><span class="s1">down </span><span class="s2">|| </span><span class="s1">left </span><span class="s2">|| </span><span class="s1">right</span><span class="s2">) {</span>
+            <span class="s1">currentSheet </span><span class="s2">= </span><span class="s1">walkSheet</span><span class="s2">;</span>
+            <span class="s1">frameCount </span><span class="s2">= </span><span class="s1">totalWalkFrames</span><span class="s2">;</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s1">currentSheet </span><span class="s2">= </span><span class="s1">idleSheet</span><span class="s2">;</span>
+            <span class="s1">frameCount </span><span class="s2">= </span><span class="s1">totalIdleFrames</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">sprite</span><span class="s2">.</span><span class="s1">getImage</span><span class="s2">() != </span><span class="s1">currentSheet</span><span class="s2">) </span><span class="s1">frame </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setImage</span><span class="s2">(</span><span class="s1">currentSheet</span><span class="s2">);</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">now </span><span class="s2">- </span><span class="s1">lastFrameTime </span><span class="s2">&gt; </span><span class="s3">120_000_000</span><span class="s2">) {</span>
+            <span class="s1">frame </span><span class="s2">= (</span><span class="s1">frame </span><span class="s2">+ </span><span class="s3">1</span><span class="s2">) % </span><span class="s1">frameCount</span><span class="s2">;</span>
+            <span class="s1">lastFrameTime </span><span class="s2">= </span><span class="s1">now</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setViewport</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Rectangle2D</span><span class="s2">(</span><span class="s1">frame </span><span class="s2">* </span><span class="s1">frameWidth</span><span class="s2">, </span><span class="s3">0</span><span class="s2">, </span><span class="s1">frameWidth</span><span class="s2">, </span><span class="s1">frameHeight</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">shoot</span><span class="s2">() {</span>
+        <span class="s0">long </span><span class="s1">now </span><span class="s2">= </span><span class="s1">System</span><span class="s2">.</span><span class="s1">currentTimeMillis</span><span class="s2">();</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">now </span><span class="s2">- </span><span class="s1">lastShotTime </span><span class="s2">&lt; </span><span class="s3">333</span><span class="s2">) </span><span class="s0">return</span><span class="s2">;</span>
+        <span class="s1">lastShotTime </span><span class="s2">= </span><span class="s1">now</span><span class="s2">;</span>
+
+        <span class="s1">ammo</span><span class="s2">--;</span>
+        <span class="s0">double </span><span class="s1">bulletX </span><span class="s2">= </span><span class="s1">x </span><span class="s2">+ (</span><span class="s1">facingRight </span><span class="s2">? </span><span class="s1">frameWidth </span><span class="s2">: </span><span class="s3">0</span><span class="s2">);</span>
+        <span class="s0">double </span><span class="s1">bulletY </span><span class="s2">= </span><span class="s1">y </span><span class="s2">+ </span><span class="s1">frameHeight </span><span class="s2">/ </span><span class="s3">2.0 </span><span class="s2">- </span><span class="s3">2</span><span class="s2">;</span>
+        <span class="s1">Rectangle rect </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Rectangle</span><span class="s2">(</span><span class="s3">10</span><span class="s2">, </span><span class="s3">4</span><span class="s2">, </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">DARKGOLDENROD</span><span class="s2">);</span>
+        <span class="s1">rect</span><span class="s2">.</span><span class="s1">setTranslateX</span><span class="s2">(</span><span class="s1">bulletX</span><span class="s2">);</span>
+        <span class="s1">rect</span><span class="s2">.</span><span class="s1">setTranslateY</span><span class="s2">(</span><span class="s1">bulletY</span><span class="s2">);</span>
+        <span class="s1">layer</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">add</span><span class="s2">(</span><span class="s1">rect</span><span class="s2">);</span>
+
+        <span class="s1">bullets</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Bullet</span><span class="s2">(</span><span class="s1">rect</span><span class="s2">, </span><span class="s1">facingRight</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">updateBullets</span><span class="s2">() {</span>
+        <span class="s1">Iterator</span><span class="s2">&lt;</span><span class="s1">Bullet</span><span class="s2">&gt; </span><span class="s1">it </span><span class="s2">= </span><span class="s1">bullets</span><span class="s2">.</span><span class="s1">iterator</span><span class="s2">();</span>
+        <span class="s0">while </span><span class="s2">(</span><span class="s1">it</span><span class="s2">.</span><span class="s1">hasNext</span><span class="s2">()) {</span>
+            <span class="s1">Bullet b </span><span class="s2">= </span><span class="s1">it</span><span class="s2">.</span><span class="s1">next</span><span class="s2">();</span>
+            <span class="s1">b</span><span class="s2">.</span><span class="s1">rect</span><span class="s2">.</span><span class="s1">setTranslateX</span><span class="s2">(</span><span class="s1">b</span><span class="s2">.</span><span class="s1">rect</span><span class="s2">.</span><span class="s1">getTranslateX</span><span class="s2">() + (</span><span class="s1">b</span><span class="s2">.</span><span class="s1">directionRight </span><span class="s2">? </span><span class="s3">10 </span><span class="s2">: -</span><span class="s3">10</span><span class="s2">));</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">b</span><span class="s2">.</span><span class="s1">rect</span><span class="s2">.</span><span class="s1">getTranslateX</span><span class="s2">() &lt; </span><span class="s3">0 </span><span class="s2">|| </span><span class="s1">b</span><span class="s2">.</span><span class="s1">rect</span><span class="s2">.</span><span class="s1">getTranslateX</span><span class="s2">() &gt; </span><span class="s1">layer</span><span class="s2">.</span><span class="s1">getWidth</span><span class="s2">()) {</span>
+                <span class="s1">layer</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">remove</span><span class="s2">(</span><span class="s1">b</span><span class="s2">.</span><span class="s1">rect</span><span class="s2">);</span>
+                <span class="s1">it</span><span class="s2">.</span><span class="s1">remove</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">startReload</span><span class="s2">() { </span><span class="s1">reloading </span><span class="s2">= </span><span class="s0">true</span><span class="s2">; </span><span class="s1">frame </span><span class="s2">= </span><span class="s3">0</span><span class="s2">; }</span>
+
+    <span class="s0">private void </span><span class="s1">keepInsideWindow</span><span class="s2">() {</span>
+        <span class="s0">double </span><span class="s1">maxX </span><span class="s2">= </span><span class="s1">layer</span><span class="s2">.</span><span class="s1">getWidth</span><span class="s2">() - </span><span class="s1">frameWidth</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">x </span><span class="s2">&lt; </span><span class="s3">0</span><span class="s2">) </span><span class="s1">x </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">x </span><span class="s2">&gt; </span><span class="s1">maxX</span><span class="s2">) </span><span class="s1">x </span><span class="s2">= </span><span class="s1">maxX</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Bullet</span><span class="s2">&gt; </span><span class="s1">getBullets</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">bullets</span><span class="s2">; }</span>
+
+    <span class="s5">// Stop when lose</span>
+    <span class="s0">public void </span><span class="s1">freeze</span><span class="s2">() { </span><span class="s1">frozen </span><span class="s2">= </span><span class="s0">true</span><span class="s2">; }</span>
+
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Rectangle2D</span><span class="s2">&gt; </span><span class="s1">getBulletHitboxes</span><span class="s2">() {</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Rectangle2D</span><span class="s2">&gt; </span><span class="s1">hitboxes </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s1">Bullet b </span><span class="s2">: </span><span class="s1">bullets</span><span class="s2">) {</span>
+            <span class="s1">hitboxes</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Rectangle2D</span><span class="s2">(</span><span class="s1">b</span><span class="s2">.</span><span class="s1">rect</span><span class="s2">.</span><span class="s1">getTranslateX</span><span class="s2">(), </span><span class="s1">b</span><span class="s2">.</span><span class="s1">rect</span><span class="s2">.</span><span class="s1">getTranslateY</span><span class="s2">(), </span><span class="s1">b</span><span class="s2">.</span><span class="s1">rect</span><span class="s2">.</span><span class="s1">getWidth</span><span class="s2">(), </span><span class="s1">b</span><span class="s2">.</span><span class="s1">rect</span><span class="s2">.</span><span class="s1">getHeight</span><span class="s2">()));</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">hitboxes</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s5">// Bullet Hitboxes</span>
+    <span class="s0">public boolean </span><span class="s1">removeFirstBulletIntersecting</span><span class="s2">(</span><span class="s1">Rectangle2D hitbox</span><span class="s2">) {</span>
+        <span class="s1">Iterator</span><span class="s2">&lt;</span><span class="s1">Bullet</span><span class="s2">&gt; </span><span class="s1">it </span><span class="s2">= </span><span class="s1">bullets</span><span class="s2">.</span><span class="s1">iterator</span><span class="s2">();</span>
+        <span class="s0">while </span><span class="s2">(</span><span class="s1">it</span><span class="s2">.</span><span class="s1">hasNext</span><span class="s2">()) {</span>
+            <span class="s1">Bullet b </span><span class="s2">= </span><span class="s1">it</span><span class="s2">.</span><span class="s1">next</span><span class="s2">();</span>
+            <span class="s1">Rectangle2D bBox </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Rectangle2D</span><span class="s2">(</span><span class="s1">b</span><span class="s2">.</span><span class="s1">rect</span><span class="s2">.</span><span class="s1">getTranslateX</span><span class="s2">(), </span><span class="s1">b</span><span class="s2">.</span><span class="s1">rect</span><span class="s2">.</span><span class="s1">getTranslateY</span><span class="s2">(), </span><span class="s1">b</span><span class="s2">.</span><span class="s1">rect</span><span class="s2">.</span><span class="s1">getWidth</span><span class="s2">(), </span><span class="s1">b</span><span class="s2">.</span><span class="s1">rect</span><span class="s2">.</span><span class="s1">getHeight</span><span class="s2">());</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">bBox</span><span class="s2">.</span><span class="s1">intersects</span><span class="s2">(</span><span class="s1">hitbox</span><span class="s2">)) {</span>
+                <span class="s1">layer</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">remove</span><span class="s2">(</span><span class="s1">b</span><span class="s2">.</span><span class="s1">rect</span><span class="s2">);</span>
+                <span class="s1">it</span><span class="s2">.</span><span class="s1">remove</span><span class="s2">();</span>
+                <span class="s0">return true</span><span class="s2">;</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">return false</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+<span class="s2">}</span></pre>
+</body>
+</html>

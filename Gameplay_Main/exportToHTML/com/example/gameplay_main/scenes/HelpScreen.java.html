@@ -1,0 +1,64 @@
+<html>
+<head>
+<title>HelpScreen.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+HelpScreen.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">gameplay_main</span><span class="s2">.</span><span class="s1">scenes</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">gameplay_main</span><span class="s2">.</span><span class="s1">managers</span><span class="s2">.</span><span class="s1">SceneManager</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">geometry</span><span class="s2">.</span><span class="s1">Pos</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">Scene</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">control</span><span class="s2">.</span><span class="s1">Button</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">image</span><span class="s2">.</span><span class="s1">Image</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">image</span><span class="s2">.</span><span class="s1">ImageView</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">StackPane</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">VBox</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">HelpScreen </span><span class="s2">{</span>
+
+    <span class="s0">public static </span><span class="s1">Scene create</span><span class="s2">() {</span>
+
+        <span class="s3">// Load background image (optional, can be same as main menu)</span>
+        <span class="s1">Image bgImage </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Image</span><span class="s2">(</span><span class="s4">&quot;/assets/help_controls.png&quot;</span><span class="s2">);</span>
+        <span class="s1">ImageView bgView </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ImageView</span><span class="s2">(</span><span class="s1">bgImage</span><span class="s2">);</span>
+        <span class="s1">bgView</span><span class="s2">.</span><span class="s1">setFitWidth</span><span class="s2">(</span><span class="s5">1920</span><span class="s2">);</span>
+        <span class="s1">bgView</span><span class="s2">.</span><span class="s1">setFitHeight</span><span class="s2">(</span><span class="s5">1080</span><span class="s2">);</span>
+        <span class="s1">bgView</span><span class="s2">.</span><span class="s1">setPreserveRatio</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+        <span class="s1">bgView</span><span class="s2">.</span><span class="s1">setSmooth</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+
+        <span class="s3">// Back button</span>
+        <span class="s1">Button backBtn </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Button</span><span class="s2">(</span><span class="s4">&quot;Back&quot;</span><span class="s2">);</span>
+        <span class="s1">backBtn</span><span class="s2">.</span><span class="s1">setOnAction</span><span class="s2">(</span><span class="s1">e -&gt; SceneManager</span><span class="s2">.</span><span class="s1">setScene</span><span class="s2">(</span><span class="s1">MainMenu</span><span class="s2">.</span><span class="s1">create</span><span class="s2">()));</span>
+
+        <span class="s1">VBox buttonBox </span><span class="s2">= </span><span class="s0">new </span><span class="s1">VBox</span><span class="s2">(</span><span class="s1">backBtn</span><span class="s2">);</span>
+        <span class="s1">buttonBox</span><span class="s2">.</span><span class="s1">setAlignment</span><span class="s2">(</span><span class="s1">Pos</span><span class="s2">.</span><span class="s1">BOTTOM_CENTER</span><span class="s2">);</span>
+        <span class="s1">buttonBox</span><span class="s2">.</span><span class="s1">setTranslateY</span><span class="s2">(-</span><span class="s5">50</span><span class="s2">); </span><span class="s3">// move up slightly from bottom</span>
+
+        <span class="s3">// Stack layers: background, help image, button</span>
+        <span class="s1">StackPane root </span><span class="s2">= </span><span class="s0">new </span><span class="s1">StackPane</span><span class="s2">(</span><span class="s1">bgView</span><span class="s2">, </span><span class="s1">buttonBox</span><span class="s2">);</span>
+
+        <span class="s1">Scene scene </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Scene</span><span class="s2">(</span><span class="s1">root</span><span class="s2">);</span>
+
+        <span class="s3">// Bind background to fullscreen if needed</span>
+        <span class="s1">bgView</span><span class="s2">.</span><span class="s1">fitWidthProperty</span><span class="s2">().</span><span class="s1">bind</span><span class="s2">(</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">widthProperty</span><span class="s2">());</span>
+        <span class="s1">bgView</span><span class="s2">.</span><span class="s1">fitHeightProperty</span><span class="s2">().</span><span class="s1">bind</span><span class="s2">(</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">heightProperty</span><span class="s2">());</span>
+
+        <span class="s0">return </span><span class="s1">scene</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

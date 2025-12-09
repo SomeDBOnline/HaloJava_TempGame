@@ -1,0 +1,90 @@
+<html>
+<head>
+<title>Bullet.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+.s5 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Bullet.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">gameplay_main</span><span class="s2">.</span><span class="s1">game</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">geometry</span><span class="s2">.</span><span class="s1">Bounds</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">image</span><span class="s2">.</span><span class="s1">ImageView</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">Pane</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">Bullet </span><span class="s2">{</span>
+
+    <span class="s0">private final </span><span class="s1">ImageView sprite </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ImageView</span><span class="s2">();</span>
+    <span class="s0">private final </span><span class="s1">Pane layer</span><span class="s2">;</span>
+
+    <span class="s0">private double </span><span class="s1">x</span><span class="s2">, </span><span class="s1">y</span><span class="s2">;</span>
+    <span class="s0">private double </span><span class="s1">speed </span><span class="s2">= </span><span class="s3">12</span><span class="s2">;</span>
+    <span class="s0">private double </span><span class="s1">directionX</span><span class="s2">;</span>
+    <span class="s0">private double </span><span class="s1">directionY</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">Bullet</span><span class="s2">(</span><span class="s1">Pane layer</span><span class="s2">, </span><span class="s0">double </span><span class="s1">startX</span><span class="s2">, </span><span class="s0">double </span><span class="s1">startY</span><span class="s2">, </span><span class="s0">double </span><span class="s1">dirX</span><span class="s2">, </span><span class="s0">double </span><span class="s1">dirY</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">layer </span><span class="s2">= </span><span class="s1">layer</span><span class="s2">;</span>
+
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">x </span><span class="s2">= </span><span class="s1">startX</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">y </span><span class="s2">= </span><span class="s1">startY</span><span class="s2">;</span>
+
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">directionX </span><span class="s2">= </span><span class="s1">dirX</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">directionY </span><span class="s2">= </span><span class="s1">dirY</span><span class="s2">;</span>
+
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setFitWidth</span><span class="s2">(</span><span class="s3">10</span><span class="s2">);</span>
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setFitHeight</span><span class="s2">(</span><span class="s3">4</span><span class="s2">);</span>
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setStyle</span><span class="s2">(</span><span class="s4">&quot;-fx-background-color: white;&quot;</span><span class="s2">);</span>
+
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setTranslateX</span><span class="s2">(</span><span class="s1">x</span><span class="s2">);</span>
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setTranslateY</span><span class="s2">(</span><span class="s1">y</span><span class="s2">);</span>
+
+        <span class="s1">layer</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">add</span><span class="s2">(</span><span class="s1">sprite</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">update</span><span class="s2">() {</span>
+        <span class="s1">x </span><span class="s2">+= </span><span class="s1">directionX </span><span class="s2">* </span><span class="s1">speed</span><span class="s2">;</span>
+        <span class="s1">y </span><span class="s2">+= </span><span class="s1">directionY </span><span class="s2">* </span><span class="s1">speed</span><span class="s2">;</span>
+
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setTranslateX</span><span class="s2">(</span><span class="s1">x</span><span class="s2">);</span>
+        <span class="s1">sprite</span><span class="s2">.</span><span class="s1">setTranslateY</span><span class="s2">(</span><span class="s1">y</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public boolean </span><span class="s1">isOutOfBounds</span><span class="s2">() {</span>
+        <span class="s1">Bounds bounds </span><span class="s2">= </span><span class="s1">layer</span><span class="s2">.</span><span class="s1">getBoundsInLocal</span><span class="s2">();</span>
+        <span class="s0">return </span><span class="s1">x </span><span class="s2">&lt; </span><span class="s3">0 </span><span class="s2">|| </span><span class="s1">y </span><span class="s2">&lt; </span><span class="s3">0 </span><span class="s2">|| </span><span class="s1">x </span><span class="s2">&gt; </span><span class="s1">bounds</span><span class="s2">.</span><span class="s1">getWidth</span><span class="s2">() || </span><span class="s1">y </span><span class="s2">&gt; </span><span class="s1">bounds</span><span class="s2">.</span><span class="s1">getHeight</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">destroy</span><span class="s2">() {</span>
+        <span class="s1">layer</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">remove</span><span class="s2">(</span><span class="s1">sprite</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s5">// -----------------------</span>
+<span class="s5">// NEW SHOOTING VARIABLES</span>
+<span class="s5">// -----------------------</span>
+    <span class="s0">private int </span><span class="s1">ammo </span><span class="s2">= </span><span class="s3">30</span><span class="s2">;</span>
+    <span class="s0">private final int </span><span class="s1">maxAmmo </span><span class="s2">= </span><span class="s3">30</span><span class="s2">;</span>
+
+    <span class="s0">private long </span><span class="s1">lastShotTime </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+    <span class="s0">private final long </span><span class="s1">fireDelayNs </span><span class="s2">= </span><span class="s3">333_000_000</span><span class="s2">; </span><span class="s5">// 3 bullets per second</span>
+
+    <span class="s0">private boolean </span><span class="s1">reloading </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+    <span class="s0">private long </span><span class="s1">reloadStart </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+    <span class="s0">private final long </span><span class="s1">reloadTimeNs </span><span class="s2">= </span><span class="s3">1_000_000_000</span><span class="s2">; </span><span class="s5">// 1 second reload</span>
+
+    <span class="s0">private final </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Bullet</span><span class="s2">&gt; </span><span class="s1">bullets </span><span class="s2">= </span><span class="s0">new </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

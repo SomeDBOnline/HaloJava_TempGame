@@ -1,0 +1,147 @@
+<html>
+<head>
+<title>ArcadeModeScreen.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+.s5 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+ArcadeModeScreen.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">gameplay_main</span><span class="s2">.</span><span class="s1">scenes</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">gameplay_main</span><span class="s2">.</span><span class="s1">game</span><span class="s2">.</span><span class="s1">Enemy</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">gameplay_main</span><span class="s2">.</span><span class="s1">game</span><span class="s2">.</span><span class="s1">Player</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">animation</span><span class="s2">.</span><span class="s1">AnimationTimer</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">geometry</span><span class="s2">.</span><span class="s1">Rectangle2D</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">Scene</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">image</span><span class="s2">.</span><span class="s1">Image</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">image</span><span class="s2">.</span><span class="s1">ImageView</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">Pane</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">StackPane</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">paint</span><span class="s2">.</span><span class="s1">Color</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">text</span><span class="s2">.</span><span class="s1">Font</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">javafx</span><span class="s2">.</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">text</span><span class="s2">.</span><span class="s1">Text</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">ArcadeModeScreen </span><span class="s2">{</span>
+
+    <span class="s0">private static </span><span class="s1">Player player</span><span class="s2">;</span>
+    <span class="s0">private static </span><span class="s1">Enemy leftEnemy</span><span class="s2">;</span>
+    <span class="s0">private static </span><span class="s1">Enemy rightEnemy</span><span class="s2">;</span>
+    <span class="s0">private static int </span><span class="s1">enemiesKilled </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+    <span class="s0">private static boolean </span><span class="s1">gameOver </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+    <span class="s0">private static long </span><span class="s1">lastSpawnTime </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+
+    <span class="s0">public static </span><span class="s1">Scene create</span><span class="s2">() {</span>
+        <span class="s1">Image bgImage </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Image</span><span class="s2">(</span><span class="s4">&quot;/assets/level1_bg.png&quot;</span><span class="s2">);</span>
+        <span class="s1">ImageView bgView </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ImageView</span><span class="s2">(</span><span class="s1">bgImage</span><span class="s2">);</span>
+        <span class="s1">bgView</span><span class="s2">.</span><span class="s1">setFitWidth</span><span class="s2">(</span><span class="s3">1280</span><span class="s2">);</span>
+        <span class="s1">bgView</span><span class="s2">.</span><span class="s1">setFitHeight</span><span class="s2">(</span><span class="s3">720</span><span class="s2">);</span>
+        <span class="s1">bgView</span><span class="s2">.</span><span class="s1">setPreserveRatio</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+        <span class="s1">bgView</span><span class="s2">.</span><span class="s1">setSmooth</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+
+        <span class="s1">Pane gameLayer </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Pane</span><span class="s2">();</span>
+        <span class="s1">StackPane root </span><span class="s2">= </span><span class="s0">new </span><span class="s1">StackPane</span><span class="s2">(</span><span class="s1">bgView</span><span class="s2">, </span><span class="s1">gameLayer</span><span class="s2">);</span>
+        <span class="s1">Scene scene </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Scene</span><span class="s2">(</span><span class="s1">root</span><span class="s2">, </span><span class="s3">1280</span><span class="s2">, </span><span class="s3">720</span><span class="s2">);</span>
+
+        <span class="s1">bgView</span><span class="s2">.</span><span class="s1">fitWidthProperty</span><span class="s2">().</span><span class="s1">bind</span><span class="s2">(</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">widthProperty</span><span class="s2">());</span>
+        <span class="s1">bgView</span><span class="s2">.</span><span class="s1">fitHeightProperty</span><span class="s2">().</span><span class="s1">bind</span><span class="s2">(</span><span class="s1">scene</span><span class="s2">.</span><span class="s1">heightProperty</span><span class="s2">());</span>
+
+        <span class="s1">player </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Player</span><span class="s2">(</span><span class="s1">gameLayer</span><span class="s2">);</span>
+
+        <span class="s1">Text gameOverText </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Text</span><span class="s2">();</span>
+        <span class="s1">gameOverText</span><span class="s2">.</span><span class="s1">setFont</span><span class="s2">(</span><span class="s1">Font</span><span class="s2">.</span><span class="s1">font</span><span class="s2">(</span><span class="s4">&quot;Arial&quot;</span><span class="s2">, </span><span class="s3">60</span><span class="s2">));</span>
+        <span class="s1">gameOverText</span><span class="s2">.</span><span class="s1">setFill</span><span class="s2">(</span><span class="s1">Color</span><span class="s2">.</span><span class="s1">RED</span><span class="s2">);</span>
+        <span class="s1">gameOverText</span><span class="s2">.</span><span class="s1">setTranslateX</span><span class="s2">(</span><span class="s3">0</span><span class="s2">);</span>
+        <span class="s1">gameOverText</span><span class="s2">.</span><span class="s1">setTranslateY</span><span class="s2">(</span><span class="s3">0</span><span class="s2">);</span>
+        <span class="s1">gameLayer</span><span class="s2">.</span><span class="s1">getChildren</span><span class="s2">().</span><span class="s1">add</span><span class="s2">(</span><span class="s1">gameOverText</span><span class="s2">);</span>
+
+        <span class="s5">// Game Loop</span>
+        <span class="s0">new </span><span class="s1">AnimationTimer</span><span class="s2">() {</span>
+            <span class="s1">@Override</span>
+            <span class="s0">public void </span><span class="s1">handle</span><span class="s2">(</span><span class="s0">long </span><span class="s1">now</span><span class="s2">) {</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">gameOver</span><span class="s2">) </span><span class="s0">return</span><span class="s2">;</span>
+
+                <span class="s1">spawnEnemies</span><span class="s2">();</span>
+
+                <span class="s1">checkHits</span><span class="s2">();</span>
+
+                <span class="s1">checkGameOver</span><span class="s2">(</span><span class="s1">gameOverText</span><span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">}.</span><span class="s1">start</span><span class="s2">();</span>
+
+        <span class="s5">// Keybinds</span>
+        <span class="s1">scene</span><span class="s2">.</span><span class="s1">setOnKeyPressed</span><span class="s2">(</span><span class="s1">e -&gt; </span><span class="s2">{</span>
+            <span class="s0">switch </span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">getCode</span><span class="s2">()) {</span>
+                <span class="s0">case </span><span class="s1">W -&gt; player</span><span class="s2">.</span><span class="s1">setUp</span><span class="s2">(</span><span class="s0">true</span><span class="s2">);</span>
+                <span class="s0">case </span><span class="s1">S -&gt; player</span><span class="s2">.</span><span class="s1">setDown</span><span class="s2">(</span><span class="s0">true</span><span class="s2">);</span>
+                <span class="s0">case </span><span class="s1">A -&gt; player</span><span class="s2">.</span><span class="s1">setLeft</span><span class="s2">(</span><span class="s0">true</span><span class="s2">);</span>
+                <span class="s0">case </span><span class="s1">D -&gt; player</span><span class="s2">.</span><span class="s1">setRight</span><span class="s2">(</span><span class="s0">true</span><span class="s2">);</span>
+                <span class="s0">case </span><span class="s1">SPACE -&gt; player</span><span class="s2">.</span><span class="s1">shootPressed</span><span class="s2">();</span>
+                <span class="s0">case </span><span class="s1">R -&gt; player</span><span class="s2">.</span><span class="s1">reload</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">});</span>
+
+        <span class="s1">scene</span><span class="s2">.</span><span class="s1">setOnKeyReleased</span><span class="s2">(</span><span class="s1">e -&gt; </span><span class="s2">{</span>
+            <span class="s0">switch </span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">getCode</span><span class="s2">()) {</span>
+                <span class="s0">case </span><span class="s1">W -&gt; player</span><span class="s2">.</span><span class="s1">setUp</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+                <span class="s0">case </span><span class="s1">S -&gt; player</span><span class="s2">.</span><span class="s1">setDown</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+                <span class="s0">case </span><span class="s1">A -&gt; player</span><span class="s2">.</span><span class="s1">setLeft</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+                <span class="s0">case </span><span class="s1">D -&gt; player</span><span class="s2">.</span><span class="s1">setRight</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+                <span class="s0">case </span><span class="s1">SPACE -&gt; player</span><span class="s2">.</span><span class="s1">shootReleased</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">});</span>
+
+        <span class="s0">return </span><span class="s1">scene</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private static void </span><span class="s1">spawnEnemies</span><span class="s2">() {</span>
+        <span class="s0">long </span><span class="s1">now </span><span class="s2">= </span><span class="s1">System</span><span class="s2">.</span><span class="s1">currentTimeMillis</span><span class="s2">();</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">now </span><span class="s2">- </span><span class="s1">lastSpawnTime </span><span class="s2">&gt; </span><span class="s3">10_000</span><span class="s2">) {</span>
+            <span class="s1">leftEnemy </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Enemy</span><span class="s2">(</span><span class="s1">player</span><span class="s2">.</span><span class="s1">layer</span><span class="s2">, </span><span class="s0">true</span><span class="s2">, </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() &lt; </span><span class="s3">0.5</span><span class="s2">);</span>
+            <span class="s1">rightEnemy </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Enemy</span><span class="s2">(</span><span class="s1">player</span><span class="s2">.</span><span class="s1">layer</span><span class="s2">, </span><span class="s0">false</span><span class="s2">, </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">random</span><span class="s2">() &lt; </span><span class="s3">0.5</span><span class="s2">);</span>
+            <span class="s1">lastSpawnTime </span><span class="s2">= </span><span class="s1">now</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private static void </span><span class="s1">checkHits</span><span class="s2">() {</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Rectangle2D</span><span class="s2">&gt; </span><span class="s1">bulletHitboxes </span><span class="s2">= </span><span class="s1">player</span><span class="s2">.</span><span class="s1">getBulletHitboxes</span><span class="s2">();</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">leftEnemy </span><span class="s2">!= </span><span class="s0">null </span><span class="s2">&amp;&amp; </span><span class="s1">leftEnemy</span><span class="s2">.</span><span class="s1">isAlive</span><span class="s2">()) {</span>
+            <span class="s0">int </span><span class="s1">hits </span><span class="s2">= </span><span class="s1">leftEnemy</span><span class="s2">.</span><span class="s1">checkHit</span><span class="s2">(</span><span class="s1">bulletHitboxes</span><span class="s2">, </span><span class="s1">player</span><span class="s2">);</span>
+            <span class="s1">enemiesKilled </span><span class="s2">+= </span><span class="s1">hits</span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">rightEnemy </span><span class="s2">!= </span><span class="s0">null </span><span class="s2">&amp;&amp; </span><span class="s1">rightEnemy</span><span class="s2">.</span><span class="s1">isAlive</span><span class="s2">()) {</span>
+            <span class="s0">int </span><span class="s1">hits </span><span class="s2">= </span><span class="s1">rightEnemy</span><span class="s2">.</span><span class="s1">checkHit</span><span class="s2">(</span><span class="s1">bulletHitboxes</span><span class="s2">, </span><span class="s1">player</span><span class="s2">);</span>
+            <span class="s1">enemiesKilled </span><span class="s2">+= </span><span class="s1">hits</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private static void </span><span class="s1">checkGameOver</span><span class="s2">(</span><span class="s1">Text gameOverText</span><span class="s2">) {</span>
+        <span class="s0">boolean </span><span class="s1">centerReached </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+        <span class="s0">double </span><span class="s1">centerX </span><span class="s2">= </span><span class="s1">player</span><span class="s2">.</span><span class="s1">layer</span><span class="s2">.</span><span class="s1">getWidth</span><span class="s2">() / </span><span class="s3">2.0 </span><span class="s2">- </span><span class="s3">50</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">leftEnemy </span><span class="s2">!= </span><span class="s0">null </span><span class="s2">&amp;&amp; </span><span class="s1">leftEnemy</span><span class="s2">.</span><span class="s1">isAlive</span><span class="s2">() &amp;&amp; </span><span class="s1">leftEnemy</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">() &gt;= </span><span class="s1">centerX</span><span class="s2">) </span><span class="s1">centerReached </span><span class="s2">= </span><span class="s0">true</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">rightEnemy </span><span class="s2">!= </span><span class="s0">null </span><span class="s2">&amp;&amp; </span><span class="s1">rightEnemy</span><span class="s2">.</span><span class="s1">isAlive</span><span class="s2">() &amp;&amp; </span><span class="s1">rightEnemy</span><span class="s2">.</span><span class="s1">getX</span><span class="s2">() &lt;= </span><span class="s1">centerX</span><span class="s2">) </span><span class="s1">centerReached </span><span class="s2">= </span><span class="s0">true</span><span class="s2">;</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">centerReached</span><span class="s2">) {</span>
+            <span class="s1">gameOver </span><span class="s2">= </span><span class="s0">true</span><span class="s2">;</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">leftEnemy </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) </span><span class="s1">leftEnemy</span><span class="s2">.</span><span class="s1">freeze</span><span class="s2">();</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">rightEnemy </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) </span><span class="s1">rightEnemy</span><span class="s2">.</span><span class="s1">freeze</span><span class="s2">();</span>
+            <span class="s1">player</span><span class="s2">.</span><span class="s1">shootReleased</span><span class="s2">();</span>
+            <span class="s1">gameOverText</span><span class="s2">.</span><span class="s1">setText</span><span class="s2">(</span><span class="s4">&quot;GAME OVER</span><span class="s0">\n</span><span class="s4">Enemies killed: &quot; </span><span class="s2">+ </span><span class="s1">enemiesKilled</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>
